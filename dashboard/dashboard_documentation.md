@@ -1,6 +1,7 @@
 # Dashboard documentation
 
-**Tableau Public link:**[https://public.tableau.com:9443/views/PizzeriaDashboard_17961165961110/PizzeriaDashboard?:language=en-US&:sid=&:redirect=auth&publish=yes&showOnboarding=true&:display_count=n&:origin=viz_share_link]**Workbook:** `dashboard/dashboard.twbx` (export from Tableau Public: File → Save As / download)
+**Tableau Public link:** https://public.tableau.com/views/PizzeriaDashboard_17961165961110/PizzeriaDashboard
+**Workbook:** download it from the Tableau Public link (Download → Tableau Workbook)
 **Data:** `data/contact_attempts.csv` and `data/whatsapp_messages.csv` (synthetic, 4 weeks, 2–29 Nov 2026)
 
 The dashboard is a communication layer for Chleo, the owner. It answers one question: **where and when does the pizzeria lose customers, and what does it cost?**

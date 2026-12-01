@@ -13,7 +13,7 @@
 | 1. Sector research and data | `research/sector_research.md`, `data/` |
 | 2. Opportunities and risks | `research/opportunities_risks.md` |
 | 3. Use cases | `research/use_cases.md` |
-| 4. Tableau dashboard | `dashboard/dashboard.twbx`, `dashboard/dashboard_documentation.md` |
+| 4. Tableau dashboard | [Tableau Public](https://public.tableau.com/views/PizzeriaDashboard_17961165961110/PizzeriaDashboard), `dashboard/dashboard_documentation.md` |
 | 5. n8n proof of concept | `n8n/workflow.json`, `n8n/workflow_documentation.md` |
 | 6. LangSmith monitoring | `langsmith/trace_orders.py`, `langsmith/langsmith_documentation.md` |
 | 7. Cost and timeline | `cost_estimation/cost_analysis.md`, `cost_estimation/timeline_estimate.md` |

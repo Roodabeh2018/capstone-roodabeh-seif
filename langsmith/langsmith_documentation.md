@@ -6,7 +6,11 @@
 **Dataset:** the first 3 synthetic orders in `data/whatsapp_messages.csv` (M001–M003)
 **Model:** `gpt-4o-mini`
 **LangSmith project:** `pizzeria-order-parser`
-**Screenshots:** `langsmith/screenshots/` _(add: trace list, one trace with cost breakdown)_
+**Screenshots:**
+
+![Trace list](screenshots/trace_list.png)
+
+![Cost breakdown of one trace](screenshots/trace_cost.png)
 
 ## Measured numbers (one trace, M001)
 

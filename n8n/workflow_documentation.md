@@ -6,6 +6,8 @@
 
 ## The flow
 
+![n8n workflow](workflow_canvas.png)
+
 ```
 Manual Trigger → Edit Fields (message) → Basic LLM Chain → Code (total)
                                              ├── OpenAI Chat Model (gpt-4o-mini)

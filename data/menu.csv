@@ -1,0 +1,15 @@
+item_id,name,category,price_eur,synthetic
+P01,Margherita,Pizza,8.5,yes
+P02,Salami,Pizza,9.5,yes
+P03,Tonno,Pizza,10.0,yes
+P04,Funghi,Pizza,9.5,yes
+P05,Hawaii,Pizza,10.0,yes
+P06,Diavola,Pizza,10.5,yes
+P07,Vegetariana,Pizza,10.5,yes
+P08,Quattro Formaggi,Pizza,11.0,yes
+A01,Pasta Bolognese,Pasta,9.0,yes
+A02,Pasta Carbonara,Pasta,9.5,yes
+S01,Insalata Mista,Salat,6.5,yes
+D01,Cola 0.33l,Getränk,2.5,yes
+D02,Wasser 0.5l,Getränk,2.0,yes
+X01,Tiramisu,Dessert,4.5,yes

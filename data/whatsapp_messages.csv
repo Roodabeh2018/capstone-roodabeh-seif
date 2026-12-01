@@ -1,0 +1,30 @@
+message_id,type,text,synthetic
+M001,order,"Hallo, ich hätte gern 2x Margherita und 1x Cola zum Abholen um 19 Uhr.",yes
+M002,order,"Eine Salami groß bitte, Lieferung an die Hauptstraße, Hausnummer 12.",yes
+M003,order,"Hi, can I order a Hawaii and a Tiramisu for delivery?",yes
+M004,order,"1x Diavola extra scharf, 1x Funghi, bitte liefern.",yes
+M005,order,"Zwei Pasta Bolognese zum Mitnehmen, in 30 Minuten?",yes
+M006,order,Ich möchte eine Vegetariana ohne Paprika bestellen.,yes
+M007,order,"3 Pizzen: Tonno, Salami, Margherita. Lieferung bitte.",yes
+M008,order,"Quattro Formaggi und Wasser, abholen um 20:15.",yes
+M009,order,"Moin, eine Margherita und Insalata Mista bitte.",yes
+M010,order,Kann ich zwei Salami und eine Cola bestellen? Zahle bar.,yes
+M011,opening_hours,Habt ihr heute bis 23 Uhr offen?,yes
+M012,opening_hours,Seid ihr am Montag geöffnet?,yes
+M013,opening_hours,Ab wann kann man mittags bestellen?,yes
+M014,opening_hours,Are you open on Sunday evening?,yes
+M015,delivery_area,Liefert ihr auch nach Weidenau?,yes
+M016,delivery_area,Wie hoch ist der Mindestbestellwert für Lieferung?,yes
+M017,delivery_area,Kostet die Lieferung extra?,yes
+M018,delivery_area,Do you deliver to the university campus?,yes
+M019,menu_question,Habt ihr glutenfreie Pizza?,yes
+M020,menu_question,Ist die Salami aus Rind oder Schwein?,yes
+M021,menu_question,Gibt es vegane Optionen?,yes
+M022,menu_question,Was kostet eine große Margherita?,yes
+M023,menu_question,Is the Diavola very spicy?,yes
+M024,order_status,Wo bleibt meine Bestellung? Habe vor 50 Minuten bestellt.,yes
+M025,order_status,Ist meine Pizza schon unterwegs?,yes
+M026,complaint,"Die Pizza war kalt, als sie ankam.",yes
+M027,complaint,Ich habe Funghi bestellt und Salami bekommen.,yes
+M028,change_order,Kann ich bei meiner Bestellung noch eine Cola hinzufügen?,yes
+M029,change_order,Bitte statt Lieferung doch Abholung.,yes

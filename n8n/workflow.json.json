@@ -1,0 +1,177 @@
+{
+  "name": "Pizzeria Order Parser – POC",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -608,
+        -112
+      ],
+      "id": "b7167b2d-4ec8-4888-8472-06d38a6fc8ea",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b203e537-c79f-479f-a053-71bbb5eadbd2",
+              "name": "message",
+              "value": "Hallo, ich hätte gern 2x Margherita und 1x Cola zum Abholen um 19 Uhr.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -400,
+        -112
+      ],
+      "id": "f4689750-9e39-4e52-8610-54aaa2d01e92",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are the order assistant of a small pizzeria.\n\nMenu (EUR):\nMargherita 8.50, Salami 9.50, Tonno 10.00, Funghi 9.50, Hawaii 10.00,\nDiavola 10.50, Vegetariana 10.50, Quattro Formaggi 11.00,\nPasta Bolognese 9.00, Pasta Carbonara 9.50, Insalata Mista 6.50,\nCola 0.33l 2.50, Wasser 0.5l 2.00, Tiramisu 4.50\n\nRules:\n- Only use items from the menu. Never invent items or prices.\n- If something is unclear or not on the menu, set needs_clarification to true.\n- Write reply_to_customer in the customer's language, short and friendly.\n\nCustomer message:\n{{ $json.message }}",
+        "hasOutputParser": true,
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        -192,
+        -112
+      ],
+      "id": "5a9fe6d4-76c8-4674-9a33-e2f2ff010cc9",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "responsesApiEnabled": false,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        -304,
+        96
+      ],
+      "id": "9e4a229b-7c7d-4b27-9472-0390b6797821",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "AQq8KeC2VWd9f6rX",
+          "name": "OpenAi Roodi1"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"items\": [{\"name\": \"Margherita\", \"quantity\": 2, \"unit_price_eur\": 8.5}],\n  \"pickup_or_delivery\": \"pickup\",\n  \"time\": \"19:00\",\n  \"needs_clarification\": false,\n  \"reply_to_customer\": \"Danke! 2x Margherita und 1x Cola, Abholung um 19 Uhr.\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        -64,
+        96
+      ],
+      "id": "9e9a6e14-9f88-442b-b29a-7fed0f2c1b94",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "jsCode": "const order = $input.first().json.output;\n\nconst total = order.items.reduce(\n  (sum, item) => sum + item.quantity * item.unit_price_eur,\n  0\n);\n\nreturn [{ json: { ...order, total_eur: Math.round(total * 100) / 100 } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        160,
+        -112
+      ],
+      "id": "ad9e1a24-5966-4249-9ce1-405561207257",
+      "name": "Code in JavaScript"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "42a3e711-22fd-4d49-a60c-cfe4cfc07b8b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "49b42c0051ee1c04693c425c4d57eeb1072531f55d1515f0d9aeb5a5977f030a"
+  },
+  "id": "IT09PDpx9W9V46He",
+  "tags": []
+}

@@ -1,4 +1,4 @@
-# Capstone Round 1: AI order assistant for a small pizzeria
+# Capstone: AI WhatsApp order assistant for a small pizzeria
 
 **Client (invented):** Pizzeria Sole, Siegen. 8 people. Owner Chleo thinks AI is "a black box".
 **Problem:** at peak hours the phone rings unanswered and WhatsApp messages wait 15–20 minutes. In our synthetic data that is 196 lost contacts and about €4,400 of lost revenue in 4 weeks.
@@ -6,7 +6,20 @@
 
 **Data rule:** all data is synthetic. No real company or personal data.
 
-## What is where
+## Round 2: what is where
+
+| Deliverable | Where |
+|---|---|
+| 1. Use case definition | `use_case_definition.md` |
+| 2. No-code POC | `poc/poc_workflow.json`, `poc/poc_documentation.md`, demo recording (link in `poc/poc_documentation.md`) |
+| 3. ROI and risk assessment | `roi_risk_assessment.md` |
+| 4. EU AI Act compliance | `compliance/eu_ai_act_compliance.md` |
+| 5. GDPR documentation | `compliance/gdpr_documentation.md` |
+| 6. Strategic plan | `strategic_plan.md` |
+| 7. Final presentation | `presentation.pdf` |
+| 8. Working MVP (real WhatsApp) | `mvp/` and `mvp/mvp_documentation.md` |
+
+## Round 1: what is where
 
 | Requirement | Where |
 |---|---|

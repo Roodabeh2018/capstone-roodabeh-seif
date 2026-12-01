@@ -1,0 +1,24 @@
+{
+  "type": "object",
+  "required": ["intent", "language", "items", "unknown_items", "pickup_or_delivery", "time", "address", "question_topic"],
+  "properties": {
+    "intent": { "type": "string", "enum": ["order", "confirm", "cancel", "question", "human", "greeting", "other"] },
+    "language": { "type": "string", "enum": ["de", "en"] },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "quantity"],
+        "properties": {
+          "name": { "type": "string" },
+          "quantity": { "type": "integer" }
+        }
+      }
+    },
+    "unknown_items": { "type": "array", "items": { "type": "string" } },
+    "pickup_or_delivery": { "type": "string" },
+    "time": { "type": "string" },
+    "address": { "type": "string" },
+    "question_topic": { "type": "string" }
+  }
+}
